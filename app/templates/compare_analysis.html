@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparaison des analyses</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 950px;
+        }
+
+        .details {
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .good {
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .warn {
+            color: #facc15;
+            font-weight: bold;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Comparaison des deux dernières analyses</h1>
+
+    <div class="card">
+        {% if error %}
+            <p>{{ error }}</p>
+        {% else %}
+            <div class="details">
+                <h2>Analyse la plus récente</h2>
+                <p><strong>Date :</strong> {{ current.created_at }}</p>
+                <p><strong>Vidéo :</strong> {{ current.video_filename }}</p>
+                <p><strong>Angle :</strong> {{ current.arm_angle }}°</p>
+                <p><strong>Poignet (y) :</strong> {{ current.wrist_y }}</p>
+                <p><strong>Score :</strong> {{ current.final_score }}</p>
+                <p><strong>Verdict :</strong> {{ current.verdict }}</p>
+
+                <hr style="margin:20px 0; border:1px solid #334155;">
+
+                <h2>Analyse précédente</h2>
+                <p><strong>Date :</strong> {{ previous.created_at }}</p>
+                <p><strong>Vidéo :</strong> {{ previous.video_filename }}</p>
+                <p><strong>Angle :</strong> {{ previous.arm_angle }}°</p>
+                <p><strong>Poignet (y) :</strong> {{ previous.wrist_y }}</p>
+                <p><strong>Score :</strong> {{ previous.final_score }}</p>
+                <p><strong>Verdict :</strong> {{ previous.verdict }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    {% if not error %}
+    <div class="card">
+        <h2>Évolution</h2>
+        <div class="details">
+            <p><strong>Différence d’angle :</strong> {{ angle_diff }}°</p>
+            <p class="good">{{ angle_feedback }}</p>
+
+            <p><strong>Différence de hauteur du contact :</strong> {{ wrist_diff }}</p>
+            <p class="good">{{ height_feedback }}</p>
+
+            <p><strong>Différence de score :</strong> {{ score_diff }}</p>
+            <p class="good">{{ score_feedback }}</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <a href="/">
+            <button>Retour à l’accueil</button>
+        </a>
+    </div>
+
+</body>
+</html>

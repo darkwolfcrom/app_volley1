@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Chat coach</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        textarea {
+            width: 80%;
+            min-height: 100px;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .bubble {
+            text-align: left;
+            max-width: 700px;
+            margin: 15px auto;
+            background-color: #334155;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Chat coach</h1>
+
+    <div class="card">
+        <form action="/coach-chat" method="post">
+            <textarea name="question" placeholder="Pose ta question au coach..." required></textarea>
+            <br>
+            <button type="submit">Envoyer</button>
+        </form>
+    </div>
+
+    {% if question %}
+    <div class="card">
+        <h2>Ta question</h2>
+        <div class="bubble">{{ question }}</div>
+
+        <h2>Réponse du coach</h2>
+        <div class="bubble">{{ answer }}</div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+        <a href="/">
+            <button>Retour à l’accueil</button>
+        </a>
+    </div>
+
+</body>
+</html>

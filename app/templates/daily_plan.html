@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Plan du jour - Volley AI Coach</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 40px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 700px;
+        }
+
+        .profile-box {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .plan-item {
+            text-align: left;
+            background-color: #334155;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Plan du jour</h1>
+
+    <div class="card">
+        <h2>Profil actuel</h2>
+        <div class="profile-box">
+            {% if profile %}
+                <p><strong>Nom :</strong> {{ profile.name }}</p>
+                <p><strong>Poste :</strong> {{ profile.position }}</p>
+            {% else %}
+                <p>Aucun profil enregistré.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>Conseil du coach</h2>
+        <div class="profile-box">
+            <p>{{ recommendation }}</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2>{{ plan.title }}</h2>
+        <p><strong>Durée :</strong> {{ plan.duration }}</p>
+
+        {% for block in plan.blocks %}
+            <div class="plan-item">
+                {{ block }}
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="card">
+        <a href="/">
+            <button>Retour à l’accueil</button>
+        </a>
+    </div>
+
+</body>
+</html>

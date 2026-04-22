@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Analyse bras gauche</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        .summary {
+            text-align: left;
+            margin-top: 15px;
+        }
+
+        .frame-item {
+            background-color: #334155;
+            padding: 10px;
+            border-radius: 8px;
+            margin-top: 10px;
+            text-align: left;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Analyse du bras gauche</h1>
+
+    <div class="card">
+        <h2>Résumé</h2>
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% else %}
+            <div class="summary">
+                <p><strong>Nombre de frames analysées :</strong> {{ angles_count }}</p>
+                <p><strong>Angle minimum :</strong> {{ min_angle }}°</p>
+                <p><strong>Angle maximum :</strong> {{ max_angle }}°</p>
+                <p><strong>Angle moyen :</strong> {{ avg_angle }}°</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Détail par frame</h2>
+
+        {% if results %}
+            {% for item in results %}
+                <div class="frame-item">
+                    <p><strong>Frame :</strong> {{ item.frame }}</p>
+                    <p><strong>Angle :</strong> {{ item.angle }}°</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Aucun résultat disponible.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <a href="/">
+            <button>Retour à l’accueil</button>
+        </a>
+    </div>
+
+</body>
+</html>

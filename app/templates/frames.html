@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Frames extraites</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            font-family: Arial;
+        }
+
+        img {
+            width: 300px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Frames extraites</h1>
+
+{% for frame in frames %}
+    <img src="/frames/{{ frame }}">
+{% endfor %}
+<a href="/">
+    <button>Retour à l’accueil</button>
+</a>
+</body>
+</html>

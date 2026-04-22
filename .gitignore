@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+volley_ai.db
+uploads/
+frames/
+annotated_frames/

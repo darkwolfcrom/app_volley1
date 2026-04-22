@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Comparaison des bras</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 1000px;
+        }
+
+        .summary, .row {
+            text-align: left;
+        }
+
+        .row {
+            background-color: #334155;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Comparaison bras droit / bras gauche</h1>
+
+    <div class="card">
+        <h2>Résumé</h2>
+
+        {% if error %}
+            <p>{{ error }}</p>
+        {% else %}
+            <div class="summary">
+                <p><strong>Moyenne bras droit :</strong> {{ right_avg }}°</p>
+                <p><strong>Moyenne bras gauche :</strong> {{ left_avg }}°</p>
+                <p><strong>Écart moyen :</strong> {{ avg_diff }}°</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Détail par frame</h2>
+
+        {% if results %}
+            {% for item in results %}
+                <div class="row">
+                    <p><strong>Frame :</strong> {{ item.frame }}</p>
+                    <p><strong>Bras droit :</strong> {{ item.right_angle }}°</p>
+                    <p><strong>Bras gauche :</strong> {{ item.left_angle }}°</p>
+                    <p><strong>Écart :</strong> {{ item.diff }}°</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p>Aucun résultat disponible.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <a href="/">
+            <button>Retour à l’accueil</button>
+        </a>
+    </div>
+
+</body>
+</html>

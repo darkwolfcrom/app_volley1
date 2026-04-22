@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Moment de frappe</title>
+</head>
+<body style="background:#0f172a;color:white;text-align:center;font-family:Arial;padding:30px;">
+
+<h1>🏐 Moment estimé de frappe</h1>
+
+{% if error %}
+    <p>{{ error }}</p>
+{% else %}
+
+    <p><strong>Angle :</strong> {{ angle }}°</p>
+
+    <p><strong>Frame détectée :</strong></p>
+    <img src="/frames/{{ frame }}" style="width:500px;border-radius:10px;">
+
+    <p><strong>Avec squelette :</strong></p>
+    <img src="/annotated_frames/{{ annotated_frame }}" style="width:500px;border-radius:10px;">
+
+{% endif %}
+
+<br><br>
+<a href="/"><button>Retour</button></a>
+
+</body>
+</html>

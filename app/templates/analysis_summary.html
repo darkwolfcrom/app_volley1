@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résumé d’analyse</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        img {
+            width: 450px;
+            border-radius: 10px;
+            margin-top: 10px;
+        }
+
+        ul {
+            text-align: left;
+            max-width: 600px;
+            margin: auto;
+        }
+
+        .verdict {
+            font-size: 20px;
+            color: #facc15;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>🏐 Résumé d’analyse</h1>
+
+{% if error %}
+<p>{{ error }}</p>
+{% else %}
+
+<div class="card">
+    <p><strong>Geste :</strong> {{ skill_type }}</p>
+    <p><strong>Bras dominant :</strong> {{ dominant_hand }}</p>
+    <p><strong>Angle :</strong> {{ angle }}°</p>
+</div>
+
+<div class="card">
+    <h2>Frame clé</h2>
+    <img src="/frames/{{ frame }}">
+    <img src="/annotated_frames/{{ annotated }}">
+</div>
+
+<div class="card">
+    <h2>Analyse</h2>
+    <ul>
+        {% for fb in feedbacks %}
+            <li>{{ fb }}</li>
+        {% endfor %}
+    </ul>
+</div>
+
+<div class="card">
+    <h2>Hauteur du contact</h2>
+    <p>{{ height_feedback.message }}</p>
+</div>
+
+<div class="card">
+    <h2>Exercices recommandés</h2>
+    {% for d in drills %}
+        <p><strong>{{ d.title }}</strong></p>
+        <p>{{ d.description }}</p>
+    {% endfor %}
+</div>
+
+<div class="card">
+    <p class="verdict">{{ verdict }}</p>
+</div>
+
+{% endif %}
+
+<div class="card">
+    <a href="/"><button>Retour</button></a>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact probable</title>
+   
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        h2 {
+            color: #facc15;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 950px;
+        }
+
+        .details {
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        img {
+            width: 500px;
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        ul {
+            text-align: left;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .frame-block {
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+
+<body>
+ <p><strong>Geste détecté automatiquement :</strong> {{ skill_type | capitalize }}</p>
+    <h1>
+    {% if skill_type == "service" %}
+        🏐 Frame probable de frappe au service
+    {% else %}
+        🏐 Frame d'attaque probable
+    {% endif %}
+</h1>
+
+    <div class="card">
+
+        {% if error %}
+            <p>{{ error }}</p>
+
+        {% else %}
+
+            <p><strong>Bras dominant :</strong> {{ dominant_hand }}</p>
+            <p><strong>Type de geste :</strong> {{ skill_type | capitalize }}</p>
+            <p><strong>Frames analysées :</strong> {{ total }}</p>
+            <hr style="margin:20px; border:1px solid #334155;">
+
+    <h2>
+    {% if skill_type == "service" %}
+        Frame de service retenue
+    {% else %}
+        Frame d'attaque retenue
+    {% endif %}
+</h2>
+
+    <div class="details">
+     <p><strong>Frame retenue :</strong> {{ refined_candidate.frame_name if refined_candidate.frame_name is defined else refined_candidate.frame }}</p>
+        <p><strong>Angle :</strong> {{ refined_candidate.angle }}°</p>
+        <p><strong>Position poignet (y) :</strong> {{ refined_candidate.wrist_y }}</p>
+        <p><strong>Mouvement du poignet :</strong> {{ refined_candidate.wrist_motion_score if refined_candidate.wrist_motion_score is defined else "N/A" }}</p>
+     <p><strong>Position épaule (y) :</strong> {{ refined_candidate.shoulder_y }}</p>
+     <p><strong>Score local :</strong> {{ refined_candidate.local_score if refined_candidate.local_score is defined else refined_candidate.score }}</p>
+    </div>
+    <hr style="margin:20px; border:1px solid #334155;">
+
+    <h2>
+    {% if skill_type == "service" %}
+        Analyse avant la frappe du service
+    {% else %}
+        Analyse avant attaque
+    {% endif %}
+</h2>
+
+    <div class="details">
+     {% if pre_contact_results %}
+        <p><strong><p>
+    <strong>
+        {% if skill_type == "service" %}
+            Frames observées avant la frappe du service :
+        {% else %}
+            Frames observées avant attaque :
+        {% endif %}
+    </strong>
+</p></strong></p>
+
+        {% for item in pre_contact_results %}
+            <p>{{ item.frame }} → angle : {{ item.angle }}°</p>
+        {% endfor %}
+     {% else %}
+        <p>Pas assez de frames exploitables avant le contact.</p>
+     {% endif %}
+    </div>
+
+    <ul>
+        {% for fb in pre_contact_feedbacks %}
+            <li>{{ fb }}</li>
+        {% endfor %}
+    </ul>
+
+    <p><strong>Frame originale retenue :</strong></p>
+    <img src="/frames/{{ refined_candidate.frame_name if refined_candidate.frame_name is defined else refined_candidate.frame }}" alt="Frame affinée">
+
+    <p><strong>Frame avec squelette :</strong></p>
+    <img src="/annotated_frames/{{ refined_annotated_frame }}" alt="Frame affinée annotée">
+
+            <hr style="margin:20px; border:1px solid #334155;">
+
+            <h2>Analyse du geste</h2>
+
+            <ul>
+                {% for fb in feedbacks %}
+                    <li>{{ fb }}</li>
+                {% endfor %}
+            </ul>
+
+            <hr style="margin:20px; border:1px solid #334155;">
+
+            <h2>Exercices recommandés</h2>
+
+             {% if recommended_drills %}
+             {% for drill in recommended_drills %}
+             <div class="details" style="margin-bottom:20px;">
+             <p><strong>{{ drill.title }}</strong></p>
+             <p><strong>Pourquoi :</strong> {{ drill.reason }}</p>
+             <p><strong>Exercice :</strong> {{ drill.description }}</p>
+             </div>
+             <hr style="margin:15px 0; border:1px solid #334155;">
+             {% endfor %}
+             {% else %}
+             <p>Aucun exercice recommandé pour le moment.</p>
+             {% endif %}
+
+            <hr style="margin:20px; border:1px solid #334155;">
+            <hr style="margin:20px; border:1px solid #334155;">
+
+            <h2>Hauteur du contact</h2>
+
+             <div class="details">
+             <p>{{ height_feedback.message }}</p>
+             <p><strong>Poignet (y) :</strong> {{ height_feedback.wrist_y }}</p>
+             <p><strong>Épaule (y) :</strong> {{ height_feedback.shoulder_y }}</p>
+             <p><strong>Tête / nez (y) :</strong> {{ height_feedback.nose_y }}</p>
+             </div>
+            <h2>Top frames candidates</h2>
+
+            {% for item in candidates %}
+
+                <div class="frame-block">
+
+                    <div class="details">
+                        <p><strong>Frame :</strong> {{ item.frame }}</p>
+                        <p><strong>Angle :</strong> {{ item.angle }}°</p>
+                        <p><strong>Score :</strong> {{ item.score }}</p>
+                        <p><strong>Mouvement du poignet :</strong> {{ item.wrist_motion_score if item.wrist_motion_score is defined else "N/A" }}</p>
+
+                        <p><strong>Position poignet (y) :</strong> {{ item.wrist_y }}</p>
+                        <p><strong>Position épaule (y) :</strong> {{ item.shoulder_y }}</p>
+                    </div>
+
+                    <p><strong>Image originale :</strong></p>
+                    <img src="/frames/{{ item.frame }}" alt="Frame originale">
+
+                    <p><strong>Avec squelette :</strong></p>
+                    <img src="/annotated_frames/{{ item.annotated }}" alt="Frame annotée">
+
+                </div>
+
+                <hr style="margin:30px 0; border:1px solid #334155;">
+
+            {% endfor %}
+
+        {% endif %}
+
+    </div>
+
+    <div class="card">
+        <a href="/">
+            <button>Retour à l’accueil</button>
+        </a>
+    </div>
+
+</body>
+</html>

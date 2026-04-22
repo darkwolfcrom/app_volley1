@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Volley AI Coach</title>
+    <p style="color:#cbd5e1;">
+    Analyse ton geste, comprends tes erreurs et progresse avec ton coach IA personnalisé.
+    </p>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        h2 {
+            color: #facc15;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        input, textarea, select {
+            width: 80%;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            margin-bottom: 10px;
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 8px;
+        }
+
+        .profile-box {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .empty {
+            color: #cbd5e1;
+        }
+
+        .history-item {
+            text-align: left;
+            background-color: #334155;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Volley AI Coach</h1>
+
+    <div class="card">
+        <h2>Profil joueur</h2>
+
+        <form action="/save-profile" method="post">
+            <input type="text" name="name" placeholder="Nom" required>
+            <input type="number" name="age" placeholder="Âge" required>
+            <input type="number" name="height" placeholder="Taille (cm)" required>
+            <input type="text" name="position" placeholder="Poste (passeur, central...)" required>
+
+            <select name="dominant_hand" required>
+                <option value="">Main dominante</option>
+                <option value="right">Droitier</option>
+                <option value="left">Gaucher</option>
+            </select>
+
+            <br>
+            <button type="submit">Enregistrer le profil</button>
+        </form>
+
+        {% if profile %}
+            <div class="profile-box">
+                <p><strong>Nom :</strong> {{ profile.name }}</p>
+                <p><strong>Âge :</strong> {{ profile.age }} ans</p>
+                <p><strong>Taille :</strong> {{ profile.height }} cm</p>
+                <p><strong>Poste :</strong> {{ profile.position }}</p>
+                <p><strong>Main dominante :</strong> {{ profile.dominant_hand }}</p>
+            </div>
+        {% else %}
+            <p class="empty">Aucun profil enregistré pour le moment.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Stats du jour</h2>
+
+        <form action="/save-stat" method="post">
+            <input type="number" name="energy_level" placeholder="Énergie du jour (1 à 10)" required>
+            <input type="number" name="serves_done" placeholder="Nombre de services travaillés" required>
+            <input type="number" name="attacks_done" placeholder="Nombre d'attaques travaillées" required>
+            <input type="number" name="session_rating" placeholder="Note de séance (1 à 10)" required>
+            <textarea name="notes" placeholder="Commentaire sur ta séance"></textarea>
+            <br>
+            <button type="submit">Enregistrer les stats</button>
+        </form>
+
+        {% if stat %}
+            <div class="profile-box">
+                <p><strong>Énergie :</strong> {{ stat.energy_level }}/10</p>
+                <p><strong>Services :</strong> {{ stat.serves_done }}</p>
+                <p><strong>Attaques :</strong> {{ stat.attacks_done }}</p>
+                <p><strong>Note :</strong> {{ stat.session_rating }}/10</p>
+                <p><strong>Commentaire :</strong> {{ stat.notes if stat.notes else "Aucun commentaire" }}</p>
+            </div>
+        {% else %}
+            <p class="empty">Aucune statistique enregistrée pour le moment.</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Vidéo</h2>
+
+        <form action="/upload-video" method="post" enctype="multipart/form-data">
+            <select name="skill_type" required>
+                <option value="">Choisir le geste</option>
+                <option value="attaque">Attaque</option>
+                <option value="service">Service</option>
+            </select>
+            <textarea name="notes" placeholder="Commentaire sur la vidéo"></textarea>
+            <input type="file" name="video" accept="video/*" required>
+            <br><br>
+            <button type="submit">Envoyer la vidéo</button>
+        </form>
+
+        {% if latest_video %}
+            <div class="profile-box">
+                <p><strong>Fichier :</strong> {{ latest_video.filename }}</p>
+                <p><strong>Geste :</strong> {{ latest_video.skill_type | capitalize }}</p>
+                <p><strong>Commentaire :</strong> {{ latest_video.notes if latest_video.notes else "Aucun commentaire" }}</p>
+                <p><strong>Date :</strong> {{ latest_video.uploaded_at }}</p>
+            </div>
+        {% else %}
+            <p class="empty">Aucune vidéo enregistrée pour le moment.</p>
+        {% endif %}
+
+        <a href="/extract-frames-page">
+    <button>Extraire les images de la vidéo</button>
+</a>
+        <a href="/video-diagnostic"><button>Voir le diagnostic de la vidéo</button></a>
+    </div>
+
+    <div class="card">
+        <h2>Analyse</h2>
+        <a href="/analysis-summary"><button>Voir le résumé d’analyse</button></a>
+        <br><br>
+        <a href="/view-contact-candidate"><button>Voir la frame de contact probable</button></a>
+    </div>
+
+    <div class="card">
+        <h2>Coaching</h2>
+        <a href="/coach-chat"><button>Ouvrir le chat coach</button></a>
+        <br><br>
+        <a href="/adaptive-plan"><button>Voir le plan adaptatif</button></a>
+    </div>
+
+    <div class="card">
+        <h2>Progression</h2>
+        <a href="/analysis-history"><button>Voir l’historique des analyses</button></a>
+        <br><br>
+        <a href="/compare-analyses"><button>Comparer les deux dernières analyses</button></a>
+    </div>
+
+</body>
+</html>

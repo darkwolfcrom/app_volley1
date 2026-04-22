@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Frames annotées</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+        }
+
+        img {
+            width: 320px;
+            margin: 10px;
+            border-radius: 10px;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 1000px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Frames annotées</h1>
+
+    <div class="card">
+        {% if frames %}
+            {% for frame in frames %}
+                <img src="/annotated_frames/{{ frame }}">
+            {% endfor %}
+        {% else %}
+            <p>Aucune frame annotée disponible.</p>
+        {% endif %}
+    </div>
+<a href="/">
+    <button>Retour à l’accueil</button>
+</a>
+</body>
+</html>

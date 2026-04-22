@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Courbe des angles des bras</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 1100px;
+        }
+
+        canvas {
+            background-color: white;
+            border-radius: 10px;
+            margin-top: 20px;
+            max-width: 100%;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Évolution des angles des bras</h1>
+
+    <div class="card">
+        {% if error %}
+            <p>{{ error }}</p>
+        {% else %}
+            <p>Courbe de l’angle du bras droit et du bras gauche selon les frames.</p>
+            <canvas id="armsChart" width="1000" height="500"></canvas>
+        {% endif %}
+    </div>
+
+
+    <script>
+        const chartData = JSON.parse('{{ chart_data_json | safe }}');
+        const canvas = document.getElementById("armsChart");
+
+        if (canvas && chartData.length > 0) {
+            const ctx = canvas.getContext("2d");
+
+            const width = canvas.width;
+            const height = canvas.height;
+
+            const padding = 50;
+            const chartWidth = width - 2 * padding;
+            const chartHeight = height - 2 * padding;
+
+            const rightAngles = chartData.map(item => item.right_angle);
+            const leftAngles = chartData.map(item => item.left_angle);
+            const allAngles = rightAngles.concat(leftAngles);
+
+            const minAngle = Math.min(...allAngles);
+            const maxAngle = Math.max(...allAngles);
+
+            function getX(index, total) {
+                if (total <= 1) return padding;
+                return padding + (index / (total - 1)) * chartWidth;
+            }
+
+            function getY(angle) {
+                const ratio = (angle - minAngle) / (maxAngle - minAngle || 1);
+                return height - padding - ratio * chartHeight;
+            }
+
+            ctx.clearRect(0, 0, width, height);
+
+            // axes
+            ctx.strokeStyle = "#000";
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(padding, padding);
+            ctx.lineTo(padding, height - padding);
+            ctx.lineTo(width - padding, height - padding);
+            ctx.stroke();
+
+            // labels Y
+            ctx.fillStyle = "#000";
+            ctx.font = "14px Arial";
+            ctx.fillText(`${maxAngle.toFixed(1)}°`, 10, padding + 5);
+            ctx.fillText(`${minAngle.toFixed(1)}°`, 10, height - padding + 5);
+
+            // droite
+            ctx.strokeStyle = "#2563eb";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            chartData.forEach((item, index) => {
+                const x = getX(index, chartData.length);
+                const y = getY(item.right_angle);
+
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            ctx.stroke();
+
+            // gauche
+            ctx.strokeStyle = "#dc2626";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            chartData.forEach((item, index) => {
+                const x = getX(index, chartData.length);
+                const y = getY(item.left_angle);
+
+                if (index === 0) {
+                    ctx.moveTo(x, y);
+                } else {
+                    ctx.lineTo(x, y);
+                }
+            });
+            ctx.stroke();
+
+            // légende
+            ctx.fillStyle = "#2563eb";
+            ctx.fillRect(width - 220, 30, 20, 10);
+            ctx.fillStyle = "#000";
+            ctx.fillText("Bras droit", width - 190, 40);
+
+            ctx.fillStyle = "#dc2626";
+            ctx.fillRect(width - 220, 55, 20, 10);
+            ctx.fillStyle = "#000";
+            ctx.fillText("Bras gauche", width - 190, 65);
+        }
+    </script>
+
+</body>
+</html>

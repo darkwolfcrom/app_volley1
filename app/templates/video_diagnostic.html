@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Diagnostic vidéo</title>
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 950px;
+        }
+
+        .details {
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        ul {
+            text-align: left;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .verdict {
+            font-size: 20px;
+            font-weight: bold;
+            color: #facc15;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🏐 Diagnostic de la vidéo</h1>
+
+    <div class="card">
+        {% if error %}
+            <p>{{ error }}</p>
+        {% else %}
+            <div class="details">
+                <p><strong>Bras dominant :</strong> {{ dominant_hand }}</p>
+                <p><strong>Nombre total de frames :</strong> {{ total_frames }}</p>
+                <p><strong>Frames avec corps détecté :</strong> {{ detected_pose_count }}</p>
+                <p><strong>Frames avec bonne visibilité du bras :</strong> {{ good_visibility_count }}</p>
+                <p><strong>Frames compatibles avec une attaque :</strong> {{ attack_like_count }}</p>
+                <p><strong>Visibilité moyenne du bras dominant :</strong> {{ avg_visibility_global }}</p>
+                <p><strong>Taux de détection du corps :</strong> {{ pose_detection_rate }}</p>
+                <p><strong>Taux de bonne visibilité :</strong> {{ good_visibility_rate }}</p>
+                <p><strong>Taux de frames d’attaque :</strong> {{ attack_like_rate }}</p>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Diagnostic</h2>
+
+        {% if not error %}
+            <ul>
+                {% for fb in feedbacks %}
+                    <li>{{ fb }}</li>
+                {% endfor %}
+            </ul>
+
+            <hr style="margin:20px 0; border:1px solid #334155;">
+
+            <p class="verdict">{{ verdict }}</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <a href="/">
+            <button>Retour à l’accueil</button>
+        </a>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Frame bras dominant</title>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+
+        h1 {
+            color: #38bdf8;
+        }
+
+        .card {
+            background-color: #1e293b;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        img {
+            width: 500px;
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
+
+        button {
+            background-color: #38bdf8;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a {
+            text-decoration: none;
+        }
+        .feedback {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.excellent {
+    color: #22c55e;
+}
+
+.correct {
+    color: #facc15;
+}
+
+.bad {
+    color: #ef4444;
+}
+    </style>
+</head>
+
+<body>
+
+    <h1>🏐 Frame du bras dominant le plus tendu</h1>
+
+    <div class="card">
+
+        {% if error %}
+            <p>{{ error }}</p>
+
+        {% else %}
+
+            <p><strong>Bras dominant :</strong> {{ dominant_hand }}</p>
+            <p><strong>Angle maximum :</strong> {{ best_angle }}°</p>
+            <hr style="margin:20px; border:1px solid #334155;">
+
+            <p><strong>Analyse :</strong></p>
+
+            {% if feedback.level == 'excellent' %}
+    <p class="feedback excellent">{{ feedback.message }}</p>
+{% elif feedback.level == 'correct' %}
+    <p class="feedback correct">{{ feedback.message }}</p>
+{% else %}
+    <p class="feedback bad">{{ feedback.message }}</p>
+{% endif %}
+            <hr style="margin:20px; border:1px solid #334155;">
+
+            <p><strong>Frame originale :</strong></p>
+            <img src="/frames/{{ best_frame }}" alt="Frame originale">
+
+            <hr style="margin:20px; border:1px solid #334155;">
+
+            <p><strong>Frame avec squelette :</strong></p>
+            <img src="/annotated_frames/{{ annotated_frame }}" alt="Frame annotée">
+
+        {% endif %}
+        
+    </div>
+    
+    <div class="card">
+        <a href="/">
+            <button>Retour à l’accueil</button>
+        </a>
+    </div>
+
+</body>
+</html>
